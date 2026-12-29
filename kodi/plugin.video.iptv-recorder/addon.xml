@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.iptv-recorder" name="IPTV Recorder" version="0.1.0" provider-name="sefuwunder">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="main.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Control iptv-recorder from Kodi</summary>
+    <description lang="en_GB">Record a channel now, schedule recordings from the guide, manage schedules, and play back recordings — all through the iptv-recorder service (default http://localhost:3052). IPTV Simple itself cannot record; this plugin drives the ffmpeg recorder that can.</description>
+    <platform>all</platform>
+    <license>MIT</license>
+  </extension>
+</addon>

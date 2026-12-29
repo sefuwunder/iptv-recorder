@@ -54,3 +54,13 @@ API: `GET /api/channels`, `GET /api/guide?channel=<tvg-id>`,
 Only URLs from the playlist can be recorded — no arbitrary-URL capture.
 
 Tests: `bun test`
+
+## Kodi plugin
+
+`kodi/plugin.video.iptv-recorder-0.1.0.zip` — install in Kodi via
+Add-ons → Install from zip file. It controls this service from the couch:
+● Record now (by channel group, duration picker), Guide → schedule a
+programme, Schedules (context menu: cancel), Recordings (play, context
+menu: stop/delete). Defaults to `http://localhost:3052`; change host/port
+in the add-on settings if the recorder runs on another machine. Keep
+`bun server.ts` running (systemd unit above) — the plugin is only a remote.

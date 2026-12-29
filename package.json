@@ -1,0 +1,7 @@
+{
+  "name": "iptv-recorder",
+  "version": "1.0.0",
+  "description": "ffmpeg-based recorder for IPTV playlists: record now or schedule by programme from an XMLTV guide",
+  "type": "module",
+  "scripts": { "start": "bun server.ts", "test": "bun test" }
+}

@@ -183,6 +183,7 @@ h2{margin-top:2rem}
 <p class="muted">Record now, or schedule from the guide. Captures are stream-copy .ts files.</p>
 <input id="q" placeholder="Search channels…" size="36">
 <select id="mins"><option value="30">30 min</option><option value="60" selected>1 hour</option><option value="120">2 hours</option><option value="180">3 hours</option></select>
+<p id="status" class="muted">Loading channels…</p>
 <div id="channels"></div>
 <h2>Guide</h2><div id="guide" class="muted">Pick “Guide” on a channel.</div>
 <h2>Schedules</h2><div id="schedules"></div>
@@ -191,15 +192,25 @@ h2{margin-top:2rem}
 const $=id=>document.getElementById(id);
 let channels=[];
 async function load(){
-  channels=await (await fetch('/api/channels')).json();
+  try{
+    const r=await fetch('/api/channels');
+    if(!r.ok) throw new Error('playlist fetch failed: HTTP '+r.status);
+    channels=await r.json();
+    if(!channels.length) throw new Error('playlist loaded but contained no channels');
+    $('status').textContent=channels.length+' channels loaded — pick one and hit ● Record, or open its Guide to schedule.';
+  }catch(err){
+    $('status').innerHTML='<strong>Could not load channels:</strong> '+err.message+' — check the server can reach the playlist URL, then <button onclick="load()">Retry</button>';
+    channels=[];
+  }
   renderChannels(); refresh();
 }
 function renderChannels(){
   const q=$('q').value.toLowerCase();
-  $('channels').innerHTML=channels.filter(c=>!q||c.name.toLowerCase().includes(q)||c.group.toLowerCase().includes(q)).slice(0,60).map(c=>
+  const rows=channels.filter(c=>!q||c.name.toLowerCase().includes(q)||c.group.toLowerCase().includes(q)).slice(0,60).map(c=>
    '<div class="row">'+(c.logo?'<img src="'+c.logo+'">':'')+'<span class="grow"><strong>'+c.name+'</strong> <span class="muted">'+c.group+'</span></span>'+
    '<button onclick="recordNow(\\''+c.id+'\\')">● Record</button>'+
    '<button onclick="showGuide(\\''+c.id+'\\')">Guide</button></div>').join('');
+  $('channels').innerHTML=rows||(channels.length?'<span class="muted">No channels match that search.</span>':'');
 }
 $('q').oninput=renderChannels;
 async function recordNow(id){
